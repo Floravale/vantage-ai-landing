@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/[0.06];
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-mist-100 font-sans antialiased;
+    font-feature-settings: 'ss01' 1, 'cv01' 1;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.3);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070C16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1B2740;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22D3EE55;
+  }
+  :focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+  }
+  .glass-card {
+    @apply glass rounded-2xl shadow-glow transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply border-cyan-500/30 shadow-glow-lg;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-azure-500 px-6 py-3 font-semibold text-ink-950 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_30px_-8px_rgba(34,211,238,0.6)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 font-semibold text-mist-100 backdrop-blur-md transition-all duration-200 hover:border-cyan-500/40 hover:bg-white/[0.06];
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-cyan-400/90;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-400 via-azure-400 to-cyan-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x;
+  }
+  .section {
+    @apply relative mx-auto max-w-7xl px-6 py-24 sm:py-28 lg:px-8;
+  }
+  .section-noise::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 bg-noise opacity-40;
+  }
+}
